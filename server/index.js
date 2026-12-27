@@ -14,6 +14,7 @@ if (!MONGO_URI || !JWT_SECRET) throw new Error('Copy .env.example to .env and fi
 
 const app = express();
 app.use(cors(), express.json());
+app.use(express.static(import.meta.dirname + '/../client/dist'));
 const fail = (res, code, message) => res.status(code).json({ message });
 const session = u => ({ token: jwt.sign({ id: u.id, role: u.role }, JWT_SECRET, { expiresIn: '1d' }), name: u.name, role: u.role });
 
